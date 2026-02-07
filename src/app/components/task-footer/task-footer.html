@@ -1,0 +1,19 @@
+<div class="task-footer">
+    <div class="stats">
+        <span class="stat completed">
+            ✅ {{ completedCount }} Completed
+        </span>
+        <span class="stat pending">
+            ⏳ {{ pendingCount }} Pending
+        </span>
+    </div>
+
+    <div class="progress-bar">
+        <div
+            class="progress-fill"
+            [style.width.%]="getProgressPercentage()">
+        </div>
+    </div>
+
+    <small>Total Tasks: {{ completedCount + pendingCount }}</small>
+</div>

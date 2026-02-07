@@ -1,0 +1,9 @@
+<div class="task-list">
+    <app-task-item
+        *ngFor="let task of tasks"
+        [task]="task"
+        (toggleCompletion)="onToggleCompletion($event)"
+        (editTask)="onEditTask($event)"
+        (deleteTask)="onDeleteTask($event)">
+    </app-task-item>
+</div>

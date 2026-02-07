@@ -1,0 +1,29 @@
+<div class="task-item"
+    [class.completed]="task.isCompleted">
+    <div class="task-content">
+        <input type="checkbox"
+            [checked]="task.isCompleted"
+            (change)="onToggle()"
+            class="task-checkbox">
+        
+        <div class="task-details">
+            <h4 class="task-title">{{ task.title }}</h4>
+            <p class="task-description">{{task.description}}</p>
+            <span class="task-date">{{ task.onDate | date:'short' }}</span>
+        </div>
+    </div>
+
+    <div class="task-actions">
+        <button 
+            class="btn-edit"
+            (click)="onEdit()"
+            [disabled]=task.isCompleted>
+            ✏️ Edit
+        </button>
+        <button
+            class="'btn-delete"
+            (click)="onDelete()">
+            🗑️ Delete
+        </button>
+    </div>  
+</div>

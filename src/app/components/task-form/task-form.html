@@ -1,0 +1,49 @@
+<div class="task-form-container">
+    <form (ngSubmit)="onSubmit()" #taskForm="ngForm" novalidate>
+        <div class="form-group">
+            <label for="taskTitle">Task Title</label>
+            <input
+                type="text"
+                id="taskTitle"
+                name="taskTitle"
+                [(ngModel)]="taskTitle"
+                #title="ngModel"
+                required
+                placeholder="Enter task title"
+                class="form-control">
+
+            <div *ngIf="title.invalid && title.touched" class="error">
+                Task title is required
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="taskDescription">Description (Optional)</label>
+            <textarea
+                id="taskDescription"
+                name="taskDescription"
+                [(ngModel)]="taskDescription"
+                #desc="ngModel"
+                placeholder="Enter task description"
+                rows="3"
+                class="form-control"></textarea>
+        </div>
+
+        <div class="form-actions">
+            <button 
+                type="submit"
+                class="btn-submit"
+                [disabled]="taskForm.invalid">
+                {{ editTask ? 'Update Task' : 'Add Task' }}
+            </button>
+
+            <button
+                type="button"
+                class="btn-cancel"
+                *ngIf="editTask"
+                (click)="resetForm()">
+                Cancel
+            </button>
+        </div>
+    </form>
+</div>
